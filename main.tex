@@ -1,0 +1,342 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in,footskip=30pt]{geometry}
+\usepackage{amssymb,microtype,booktabs,array,tikz,xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\pc}{\vec p_{\mathrm c}}
+
+\title[The randomly oriented square lattice]{A lower bound for percolation on the randomly oriented square lattice}
+\hypersetup{pdftitle={A lower bound for percolation on the randomly oriented square lattice},pdfauthor={Yitzchak Shmalo}}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{1 January 2027}
+\subjclass[2020]{60K35, 82B43}
+\keywords{randomly oriented lattice, oriented percolation, block argument, computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+Orient the edges of the square lattice independently, to the right or up with probability $p$ and in the opposite direction otherwise. Grimmett asked whether an infinite oriented path starts at the origin with positive probability whenever $p\ne\tfrac12$. We prove that the probability exceeds $1/3$ if $\max\{p,1-p\}\ge5169/8192$. At $p=0.631$ neither the rightward and upward edges nor the leftward and downward edges percolate on their own. The proof bounds the success probabilities of finite blocks by integer arithmetic. A comparison of directed runs between two consecutive levels allows each calculation to cover an interval of biases. A short growth process takes the origin to the input of the first block.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Orient the edges of $\Z^2$ independently. Each horizontal edge points right with probability $p$ and left otherwise. Each vertical edge points up with probability $p$ and down otherwise. Let $\theta(p)$ be the probability of an infinite self-avoiding oriented path starting at the origin. Reflection through the origin gives $\theta(p)=\theta(1-p)$. At $p=\frac12$ a coupling with critical bond percolation gives $\theta(\frac12)=0$ \cite{G01,GSel}. Grimmett \cite[Question~5.1]{GSel} asks whether $\theta(p)>0$ for every other $p$.
+
+Write $\pc$ for the critical probability of oriented bond percolation on the square lattice. For $p>\pc$ the rightward and upward edges alone suffice. The enhancement method of Aizenman and Grimmett \cite{AG} gives a $p_0\in(\frac12,\pc)$ such that $\theta(p)>0$ for all $p>p_0$ \cite[Section~5]{GSel}. This argument leaves $p_0$ unspecified. In three dimensions Zhelezov \cite[Theorem~2]{Zh} proved percolation for every $p$ even in the slab $\Z^2\times\{-1,0,1\}$. Here we give an explicit range and a uniform probability bound in the plane.
+
+\begin{theorem}\label{thm:main}
+For every $p\in[0,1]$ with $\max\{p,1-p\}\ge5169/8192$,
+\[
+                         \theta(p)>\tfrac13 .
+\]
+\end{theorem}
+
+The endpoint is $5169/8192=0.6309814453125$. Belitsky and Ritchie \cite{BR} proved $\pc\ge0.63328$, and Couronn\'e \cite{Co} obtained $\pc\ge0.636893$. Thus at $p=0.631$ both $p$ and $1-p$ are strictly subcritical for oriented bond percolation. Almost surely there is no infinite path from the origin using just right and up, or just left and down. Allowing all four directions gives probability greater than $1/3$. An upper bound on $\pc$ alone cannot give this conclusion.
+
+The difficulty in covering an interval of biases is that raising $p$ makes backward steps less likely. We work with Grimmett's independent arcs \cite{G01} and allow paths to move back and forth between adjacent levels before passing to the next pair of levels. A first upward step costs a factor $p$. Each further advance along the same pair costs $p(1-p)$. The distribution of the entire set reached on the upper level admits a comparison in these two quantities. This lets four finite calculations cover the interval from $5169/8192$ to $2/3$ without assuming monotonicity of $\theta$.
+
+We use blocks in the spirit of Durrett \cite{Du}. A successful block supplies starting sets to two children. Their descendants dominate a growth process whose survival probability is bounded below by the Holley--Liggett method \cite{Li,Ko}. The blocks need two or three starting sites. To get a quantitative bound from one site, we first grow a small set of reached sites and start the blocks at a random level. The notation is collected in \cref{sec:notation}.
+
+\section{Independent arcs}\label{sec:arcs}
+
+For $a,b\in[0,1]$ let $M(a,b)$ be the random directed graph on $\Z^2$ in which, for each edge $\{u,u+e_i\}$, the arc $u\to u+e_i$ is present with probability $a$ and the arc $u+e_i\to u$ with probability $b$, all arcs independently. Let $\theta(a,b)$ be the probability that infinitely many vertices can be reached from the origin in $M(a,b)$. It is nondecreasing in $a$ and in $b$.
+
+The following is the case of \cite[Theorem~1.1]{G01} in which each edge carries exactly one arc.
+
+\begin{lemma}\label{lem:arcs}
+$\theta(p)=\theta(p,1-p)$. Consequently $\theta(p)\ge\theta(a,b)$ whenever $a\le p\le 1-b$.
+\end{lemma}
+
+\begin{proof}
+Explore from $0$ in the oriented lattice. Take an unexamined edge $\{u,v\}$ with $u$ already reached and $v$ still unreached. Ask whether it points from $u$ to $v$. Use a queue so that every eligible edge is eventually treated. No edge is asked twice. Given the past, the probability of a positive answer is $p$ if $v=u+e_i$ and $1-p$ if $v=u-e_i$. The same procedure in $M(p,1-p)$ asks for one arc on each examined edge, never the same arc twice, and has the same law. Hence the sets reached have the same law. In a locally finite directed graph with infinitely many vertices reachable from $0$ there is an infinite self-avoiding oriented path from $0$, by K\"onig's lemma. So $\theta(p)=\theta(p,1-p)\ge\theta(a,b)$.
+\end{proof}
+
+\section{Blocks}\label{sec:blocks}
+
+Fix $N=26$, $D=13$ and $w=12$, an even height $T$, and integers $1\le s\le w$ and $2\le K\le w$. The values of $T$, $s$ and $K$ are given in \cref{tab:rows}. The \emph{level} of $(x,y)\in\Z^2$ is $x+y$ and its \emph{label} is $x$. Let $o_t=\lceil t/2\rceil-D$. The block $V$ consists of the vertices of level $t\in\{0,\dots,T\}$ with label in $\{o_t,\dots,o_t+N-1\}$. Start with a set $I_0=I$ at level zero of $V$. To find $I_{t+1}$, use only arcs of $M(a,b)$ between levels $t$ and $t+1$ inside $V$. Include all vertices at the upper level reachable by a path from $I_t$ using these arcs. Such a path may go up and down several times. Put $F(I)=I_T$. Every vertex of $F(I)$ is reached from $I$.
+
+Let $E^-=\{(x,-x):-w\le x\le-1\}$ and $E^+=\{(x,-x):0\le x\le w-1\}$. Call $I\subseteq E^-$ \emph{admissible} if it has at least $K$ points, at least one of them with $x\ge -s$, and call $I\subseteq E^+$ admissible if it has at least $K$ points, at least one with $x\le s-1$. Write $\cA^-$ and $\cA^+$ for the two families. Let
+\[
+\tau(m,k)=\Bigl(\tfrac{mT}{2}+kD,\ \tfrac{mT}{2}-kD\Bigr),\qquad m\ge0,\ m+k\ \text{even},
+\]
+and call $V+\tau(m,k)$ the block $(m,k)$. Its two \emph{children} are $(m+1,k+1)$ and $(m+1,k-1)$. Let $S(I)$ be the event that
+\[
+F(I)\cap\bigl(\tau(1,1)+E^-\bigr)\in\tau(1,1)+\cA^-
+\quad\text{and}\quad
+F(I)\cap\bigl(\tau(1,-1)+E^+\bigr)\in\tau(1,-1)+\cA^+ ,
+\]
+that is, the block hands an admissible set to each child. Both target segments lie in the last level of $V$, as shown in \cref{fig:block}. Finally let
+\[
+\alpha_1=\min_{I\in\cA^-\cup\cA^+}\PP(S(I)),\qquad \alpha_2=\min_{I\in\cA^-,\,J\in\cA^+}\PP(S(I\cup J)).
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.16cm,y=0.85cm,font=\footnotesize]
+  \draw (0,0) rectangle (26,2);
+  \draw (-13,2) rectangle (13,4);
+  \draw (13,2) rectangle (39,4);
+  \node at (13,1) {block $(0,0)$};
+  \node at (0,3) {block $(1,-1)$};
+  \node at (26,3) {block $(1,1)$};
+  \draw[line width=2.4pt] (1,0) -- (12.8,0);
+  \draw[line width=2.4pt] (13.2,0) -- (25,0);
+  \node[below] at (7,0) {$E^-$};
+  \node[below] at (19,0) {$E^+$};
+  \draw[line width=2.4pt] (0,2) -- (12,2);
+  \draw[line width=2.4pt] (14,2) -- (26,2);
+  \node[above] at (6,2) {$\tau(1,-1)+E^+$};
+  \node[above] at (20,2) {$\tau(1,1)+E^-$};
+\end{tikzpicture}
+\caption{A block and its two children, drawn with the level upwards and the position in the window $\{o_t,\dots,o_t+N-1\}$ horizontally (not to scale). The thick segments at the bottom carry the input of the block, those at level $T$ the sets handed to the children.}\label{fig:block}
+\end{figure}
+
+For $0\le P\le Q\le1$ let $(B_m)_{m\ge0}$ be the Markov chain of finite subsets of $\Z$ with $B_0=\{0\}$ in which, given $B_m$, the points $x$ belong to $B_{m+1}$ independently, with probability $0$, $P$ or $Q$ according as $B_m$ contains $0$, $1$ or $2$ of $x$, $x+1$.
+
+\begin{theorem}[Holley--Liggett bound {\cite[Theorem~7.4.1]{Ko}}]\label{thm:liggett}
+For the chain just defined, if $P>\frac12$ and $Q\ge4P(1-P)$, then
+\[
+  \PP(B_m\ne\emptyset\text{ for all }m)\ \ge\
+  H(P,Q):=\frac{2P-Q+\sqrt{Q[Q-4P(1-P)]}}{2P^2}.
+\]
+\end{theorem}
+
+We use Konno's quantitative formulation of Liggett's result \cite{Li}. In \cite[Section~7.1]{Ko} the two ends contributed by each maximal interval of occupied sites have probability $P$ and the interior sites have probability $Q$. These are exactly the sites with one and two parents, respectively. His $\rho(P,Q)$ is the survival probability from a singleton. For the qualitative criterion see also \cite[p.~4]{PF} and \cite[Section~7.2]{Ra}.
+
+For clarity, the quadratic preceding (7.21) in \cite{Ko} at $u=1$ is
+$(1-Q)\phi(1)^2+(Q-2P)\phi(1)+P^2=0$. Thus for $M=1/\phi(1)$ it reads
+\[
+                      P^2 M^2+(Q-2P)M+1-Q=0 .
+\]
+The first and last coefficients are interchanged in the printed (7.21). The larger root here agrees with the formula in Theorem~7.4.1 and at the end of Section~7.4 of \cite{Ko}.
+
+\begin{lemma}\label{lem:compare}
+Suppose $0\le P\le Q\le1$, $P>\frac12$, $Q\ge4P(1-P)$, $\alpha_1\ge P$ and $\alpha_2\ge Q$. Start with any $I^0\in\cA^-\cup\cA^+$ at level zero. The probability of reaching infinitely many vertices in $M(a,b)$ using successive pairs of levels is at least $P H(P,Q)$.
+\end{lemma}
+
+\begin{proof}
+Only the block $(0,0)$ is used in generation $0$. It has a fixed input $I^0\in\cA^-\cup\cA^+$, and it is successful if $S(I^0)$ occurs. In generation $m\ge1$ the input of the block $(m,k)$ is the union of the admissible sets handed to it by its successful parents. A successful parent $(m-1,k-1)$ supplies a set in $\tau(m,k)+\cA^-$. A successful parent $(m-1,k+1)$ supplies a set in $\tau(m,k)+\cA^+$. The block is successful if it has a successful parent and the translate of $S$ by $\tau(m,k)$ occurs from this input. By induction every vertex of every input is reached from $I^0$.
+
+The blocks $(m,k)$ and $(m,k+2)$ differ by a shift of $2D=N$ in the labels, so blocks of one generation are disjoint. Different generations use arcs between different pairs of levels. Let $\mathcal F_m$ be generated by the arcs between levels $0$ and $mT$. The inputs of generation $m$ are $\mathcal F_m$-measurable, so given $\mathcal F_m$ the blocks of generation $m$ succeed independently, with probability at least $\alpha_1$ if they have one successful parent, at least $\alpha_2$ if they have two, and probability $0$ if they have none.
+
+Write $x=(k-m)/2$ for the block $(m,k)$. The parents of the block $x$ of generation $m$ are the blocks $x$ and $x+1$ of generation $m-1$. We couple the blocks with the chain $(B_m)$ on the event $S(I^0)$, one generation at a time. Suppose every point of $B_m$ is a successful block. A block $x$ of generation $m+1$ then has at least as many successful parents as $B_m$ has points among $x$, $x+1$. So it succeeds with conditional probability at least that of $x\in B_{m+1}$, because $P\le\alpha_1$, $Q\le\alpha_2$ and $P\le Q$. Use independent uniforms for this inclusion coupling, sampling the block outputs conditionally on their success indicators. The input of generation zero is fixed and $\PP(S(I^0))\ge P$. Given its success, \cref{thm:liggett} gives probability at least $H(P,Q)$ of successful blocks in every generation. On this event $I^0$ reaches vertices at arbitrarily high levels, proving the bound.
+\end{proof}
+
+\section{Comparing two levels}\label{sec:runs}
+
+Number the vertices in each level by $j=0,\ldots,N-1$ in order of increasing label. Write $L_j$ and $U_j$ for the vertices of index $j$ in levels $t$ and $t+1$, respectively. The edges between the two levels form a path. For even $t$ it is
+\[
+                  L_0U_0L_1U_1\cdots L_{N-1}U_{N-1}.
+\]
+For odd $t$ reverse the indices. Each lower-to-upper arc has probability $a$, and each upper-to-lower arc probability $b$. Identify the input set with its indicator vector $A$. Let $K_{a,b}(A)$ denote the law of the reached set on the upper level, using only this path. We order sets by inclusion and laws by stochastic domination.
+
+\begin{lemma}\label{lem:runs}
+For a path of this form of any width $N\ge1$, either parity, and $a,b,a',b'\in[0,1]$, the following statements are equivalent.
+\begin{enumerate}
+\item $K_{a,b}(A)$ is stochastically dominated by $K_{a',b'}(A')$ whenever $A\subseteq A'$.
+\item $a(ab)^{k-1}\le a'(a'b')^{k-1}$ for every $1\le k\le N$, with the power of exponent zero equal to one.
+\end{enumerate}
+In particular $a\le a'$ and $ab\le a'b'$ suffice, uniformly in the width.
+\end{lemma}
+
+\begin{proof}
+Take even parity. From the single seed $L_0$, reaching $U_{k-1}$ requires the unique simple path with $k$ forward and $k-1$ backward arcs. This gives necessity.
+
+For sufficiency first keep $A$ fixed. Every simple path to an upper vertex goes either to the right or to the left along the displayed path. In each direction, start a run at every seed, stopping before taking an arc out of another seed. Any continuation past that seed can be started there. Equivalently, for a target on one side we need consider only the nearest seed on that side. Distinct runs in one direction use disjoint arcs. Opposite directions use distinct arcs even where their edges overlap. All the run lengths are therefore independent.
+
+If there are $d$ possible upper sites in one run, its reached sites form a prefix. The length has tail $a(ab)^{k-1}$ for $1\le k\le d$ and zero beyond $d$. Couple the lengths by one common uniform random variable per run for the two parameter pairs. Every prefix in the first system is then contained in its counterpart in the second. Taking unions proves domination for equal inputs. For fixed parameters adding seeds can only increase reachability on each arc configuration, which gives the result for $A\subseteq A'$. Reflection gives odd parity.
+\end{proof}
+
+Each pair of levels uses fresh arcs. Iterating \cref{lem:runs} couples the reached sets in a block by inclusion, starting from the same input. Admissibility is increasing on each target segment. Consequently, for fixed block parameters and $i=1,2$,
+\begin{equation}\label{eq:product}
+ a\le p,\quad ab\le p(1-p)
+ \quad\Longrightarrow\quad
+ \alpha_i(a,b)\le\alpha_i(p,1-p).
+\end{equation}
+Here we display the dependence of the minima on the arc probabilities. The comparison concerns these restricted paths. It gives no monotonicity assertion for $\theta$.
+
+\section{The computation}\label{sec:computation}
+
+Let $V_T(A)$ indicate that $A$ meets the two target conditions in $S$. Recursively define $V_t(A)$ as the mean of $V_{t+1}$ under the transition law from $A$ at level $t$. Then $\PP(S(I))=V_0(I)$. For even $t$ let $r_j$ and $m_j$ indicate that $U_j$ is reached along a simple path arriving from the left and from the right, respectively.
+\begin{align*}
+r_j&=[L_j\to U_j]\wedge\bigl(A_j\vee([U_{j-1}\to L_j]\wedge r_{j-1})\bigr) && (1\le j<N),\\
+m_j&=[L_{j+1}\to U_{j}]\wedge\bigl(A_{j+1}\vee([U_{j+1}\to L_{j+1}]\wedge m_{j+1})\bigr) && (0\le j<N-1).
+\end{align*}
+Here $r_{-1}=m_{N-1}=0$, the first recursion starts with $r_0=[L_0\to U_0]\wedge A_0$, and brackets denote arc indicators. An upper site is reached exactly when $r_j\vee m_j=1$. Conditional on $A$, the two sweeps are independent. At $L_i$ both $r_i$ given $r_{i-1}$ and $m_{i-1}$ given $m_i$ use the same transition probabilities
+\[
+   D_x(z,1)=\begin{cases}
+      a & x=1,\\
+      ab\,z & x=0,
+   \end{cases}
+   \qquad D_x(z,0)=1-D_x(z,1),\qquad x=A_i.
+\]
+
+Here are details of the summation in \texttt{code/block.cs}. For a prefix $B$ of upper output bits of length $i$ and a suffix $C$ of lower input bits starting at $i+1$, let $W_i(B,r,m,C)$ be the partial sum with $r_i=r$, $m_i=m$. It uses the weights of the two sweeps at the lower sites strictly to the right of $i$, with $r_i$ supplied as a boundary value. It includes the factor $V_{t+1}$ evaluated on the prefix followed by $r\vee m$ and the remaining output bits. At $i=N-1$ this is $[m=0]V_{t+1}(B,r)$. For $i=N-1,\ldots,1$ the update is
+\begin{equation}\label{eq:sum}
+ W_{i-1}(B,z,h,xC)=
+ \sum_{r,m=0}^1 D_x(z,r) D_x(m,h)\,
+ W_i\bigl(B(z\vee h),r,m,C\bigr),
+\end{equation}
+where adjoining a bit denotes concatenation. Finally sum $W_0(\emptyset,r,m,C)$ with weights $D_{A_0}(0,r)$ over $r,m$. Each of the $N$ updates costs $O(2^N)$ operations. If $L$ is this even-level operator on functions and $R$ reverses the indices, the odd operator is $RLR$. Since $T$ is even, the backward computation uses $(LR)^T$, reversing the array indices before each even-level update.
+
+Put $U=2^{30}$ and $d=2^{15}$. The choices $a=n_a/d$, $b=n_b/d$ make all the weights $D_x$ multiples of $1/U$. The program stores values in units of $1/U$, rounding every rescaling down. All coefficients are nonnegative, so the stored values are lower bounds. To check their size, for fixed $B,r,C$ the sum of $W_i$ over $m$ is at most one. Indeed, the right-to-left sweep has total mass one over its possible end states, and the left-to-right sweep is a probability law for the specified starting bit $r$. The factor $V_{t+1}$ is at most one. Thus each array entry is at most $U$. Temporary sums of two entries are at most $2U$, and even a sum of two products of a weight and such a sum is at most $4U^2=2^{62}$. These bounds fit the unsigned $32$-bit entries and $64$-bit arithmetic. No floating-point calculation enters the bounds.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$i$ & $(n_a,n_b)$ & $(T,s,K)$ & $U\alpha_1\ge$ & $U\alpha_2\ge$ & $P$ & $Q$\\
+\midrule
+1 & $(20676,11993)$ & $(180,9,3)$ & $754631300$ & $907591062$ & $0.7028$ & $0.8452$\\
+2 & $(20840,11862)$ & $(120,10,2)$ & $733158140$ & $940447977$ & $0.6828$ & $0.8758$\\
+3 & $(20938,11730)$ & $(120,10,2)$ & $754895402$ & $956320079$ & $0.7030$ & $0.8900$\\
+4 & $(21037,10922)$ & $(120,10,2)$ & $751232277$ & $954856148$ & $0.6990$ & $0.8890$\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds from all admissible inputs and all pairs of inputs, with $N=26$, $w=12$ and $d=32768$. Each row uses a separate block.}\label{tab:rows}
+\end{table}
+
+\section{From blocks to an interval}\label{sec:interval}
+
+Let $a_i=n_a/d$, $b_i=n_b/d$ in row $i$ of \cref{tab:rows}, and put $a_5=2/3$. We use row $i$ on $[a_i,a_{i+1}]$. Since $p(1-p)$ decreases there, it suffices in \cref{eq:product} to check $\Delta_i=a_{i+1}(1-a_{i+1})-a_ib_i\ge0$. Direct multiplication gives
+\[
+       (U\Delta_1,U\Delta_2,U\Delta_3,9U\Delta_4)
+         =(612252,492460,1182307,79588622).
+\]
+For instance, row~1 with separate bounds on the two arc probabilities would stop at $1-b_1<0.635$. The product comparison reaches $a_2>0.635$.
+
+For every row the displayed integers give $\alpha_1\ge P$ and $\alpha_2\ge Q$, hence the same bounds hold in $M(p,1-p)$ throughout its interval. Also $\frac12<P\le Q\le 1$ and $Q>4P(1-P)$. By \cref{lem:compare}, starting from any admissible input, the probability of reaching infinitely many vertices is at least
+\begin{equation}\label{eq:values}
+ P H(P,Q)=\frac{2P-Q+\sqrt{Q[Q-4P(1-P)]}}{2P}
+ >
+ \begin{cases}
+  0.460 & i=1,\\
+  0.425 & i=2,3,4 .
+ \end{cases}
+\end{equation}
+These comparisons use rational arithmetic. For a proposed bound $v$, check that $2Pv-2P+Q$ is negative or its square is less than $Q[Q-4P(1-P)]$.
+
+\begin{remark}
+There is a simpler qualitative comparison on $[a_3,2/3]$. In rows~3 and~4 the integer bounds give $\alpha_1\ge0.667$ and $\alpha_2\ge0.667(2-0.667)=0.889111$. With parameters $\rho$ and $\rho(2-\rho)$ the chain is oriented bond percolation of density $\rho$. Thus positivity here uses just $\pc\le2/3$ \cite{Li} in the block coupling.
+\end{remark}
+
+\section{Starting at the origin}\label{sec:proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By reflection we may take $p\ge a_1$. For $p\ge2/3$ keep only rightward and upward arcs, thinning to density $2/3$. Their growth from one site has $P=2/3$ and $Q=8/9$. Then \cref{thm:liggett} gives probability at least $H(2/3,8/9)=1/2$.
+
+Now let $a_1\le p\le2/3$ and use \cref{lem:arcs}. Choose the row for this $p$. Before starting the blocks, retain either a singleton or a pair of consecutive reached sites on a level, starting with the origin. We seek $K$ reached sites in a window of five consecutive labels. Such a set fits into a translate of the $s$ positions nearest the centre of $E^-$, since $s\ge9$. It therefore supplies an admissible input. We use fresh levels at each step.
+
+Consider the arcs to the next level. Since $p\ge0.63$ and $p(1-p)\ge 2/9$, \cref{lem:runs} allows us to work with $a=0.63$, $ab=2/9$. Take a finite alternating path extending beyond the retained sites on both sides. At each step couple its reached upper set with the smaller law by inclusion, then keep only the following sites of the smaller process. Keep the two outward runs, one at each end, truncated after two upper sites. From a singleton these start in opposite directions at the same seed. Their independent lengths $X,Y$ have probabilities
+\[
+             \PP(X=0)=0.37,\qquad
+             \PP(X=1)=0.49,\qquad
+             \PP(X=2)=0.14,
+\]
+since $a(ab)=0.14$. From a pair there is also the upper site between the two seeds. Keep it if at least one of the two direct arcs is present, independently of $X,Y$, with probability $1-0.37^2$. These retained upper sites lie in a window of at most five labels. For example, from lower labels $0,1$ the outward lists have upper labels $0,-1$ and $2,3$, and the middle site has label $1$.
+
+When $K=3$, stop at zero sites or at least three. With one or two continue, discarding one site if there are two and they are separated. With rows indexed by the current number of retained sites and columns by the next state, the probabilities are
+\[
+\begin{array}{c@{\quad}cccc}
+\toprule
+  &0&1&2&\text{at least three}\\
+\midrule
+ 1&0.1369&0.3626&0.3437&0.1568\\
+ 2&0.01874161&0.20066802&0.32714290&0.45344747\\
+\bottomrule
+\end{array}
+\]
+Indeed, the second row uses $X+Y$ plus the independent middle indicator. If that indicator is zero and $X=Y=1$, count this outcome in column~1.
+
+Assign the four columns the values $(0,1/3,0.409,0.460)$. Multiplying by the table gives strictly more than $1/3$ in row~1 and strictly more than $0.409$ in row~2. When $K=2$, stop as soon as two sites are reached. Only the first row is needed, and
+\[
+                    0.3626/3+(0.3437+0.1568)\,0.425>1/3 .
+\]
+In either case the value of the stopped process is a bounded submartingale with strict increase in expectation on its first step. The chance of stopping at each active step is at least $0.01874161$, so the stopping time is finite almost surely. Bounded convergence gives expected terminal value greater than $1/3$.
+
+On success, translate the first block to the stopping level and the retained input. Conditional on everything exposed so far, all pairs of levels used by the blocks still have their original independent law. Thus \cref{eq:values} bounds the conditional probability of infinite growth below by the assigned terminal value. All retained vertices are reached from the origin in the coupling. This proves the claim.
+\end{proof}
+
+The bound leaves open whether $\theta(p)>0$ for every $1/2<p<5169/8192$. A direct extension by widening the blocks is costly, since the number of states doubles with each added column. The obstruction to a general comparison by the same runs is already visible for one seed. For $k>1$ the probability $p^k(1-p)^{k-1}$ decreases when $p>k/(2k-1)$, so increasing the bias need not improve even a single upper target in a long two-level path.
+
+\section*{Code and data}
+The source, four integer certificates and checks are available at
+\url{https://github.com/yspennstate/randomly-oriented-square-lattice}.
+Each full calculation uses one core and about $800$\,MB of memory. The program \texttt{code/verify.py} checks the interval margins, survival inequalities and starting calculation. It also compares directed runs with every directed arc configuration at width three on a grid of parameters. The separate program \texttt{code/brute.py} compares the rounded recursion at width four with exact enumeration in lattice coordinates. The largest discrepancy in the four tests was less than $2.4\times10^{-8}$, always in the direction of a lower bound. The repository also contains a simulation for three fixed inputs per row, with $30\,000$ trials per input. The simulations play no role in the proof.
+
+\section*{Acknowledgements and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through its education credits program (credit
+530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results, proofs and text were produced with generative AI systems as part of a research project on the use of AI to prove open problems. Claude Sonnet (Anthropic) proposed the block argument with Liggett's survival criterion and gave a floating-point calculation. A separate Claude Sonnet 5.6 session rederived the argument and wrote the integer program. A further Claude Sonnet 5.6 session checked the argument and code, ran the enumeration and simulations, and drafted the paper. OpenAI Codex developed the comparison of runs, the continuous range of biases and the quantitative bound from a single site, revised the paper and wrote further exact checks. The independent arc representation is due to G.~R.~Grimmett \cite{G01}, the block method for oriented percolation to R.~Durrett \cite{Du}, and the survival estimate to T.~M.~Liggett as formulated by N.~Konno \cite{Li,Ko}. The work was organised with Brain Framework \cite{BrainFramework}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\appendix
+\section{Notation}\label{sec:notation}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning (where defined)\\
+\midrule
+$p$, $\theta(p)$ & forward probability and percolation probability (\cref{sec:intro})\\
+$\pc$ & critical probability of oriented bond percolation (\cref{sec:intro})\\
+$M(a,b)$, $\theta(a,b)$ & model with independent arcs and its percolation probability (\cref{sec:arcs})\\
+$u$, $v$, $e_i$ & vertices and unit vectors of $\Z^2$ (\cref{sec:arcs})\\
+$\PP$, $\EE$ & probability and expectation\\
+$N$, $D$, $w$, $T$, $s$, $K$ & width, half-width, segment, height, near range, least size (\cref{sec:blocks})\\
+$V$, $o_t$, $I_t$, $F(I)$ & block, left end of its window, reached sets (\cref{sec:blocks})\\
+$E^\pm$, $\cA^\pm$ & input segments and admissible sets (\cref{sec:blocks})\\
+$\tau(m,k)$, $S(I)$ & block translations and the success event (\cref{sec:blocks})\\
+$\alpha_1$, $\alpha_2$ & worst success probabilities (\cref{sec:blocks})\\
+$P$, $Q$, $H$ & growth probabilities and survival bound (\cref{sec:blocks})\\
+$B_m$, $\rho$ & growth process and a bond density (\cref{sec:blocks,sec:interval})\\
+$\mathcal F_m$ & arcs through level $mT$ (proof of \cref{lem:compare})\\
+$L_j$, $U_j$, $K_{a,b}$ & adjacent levels and transition law (\cref{sec:runs})\\
+$r_j$, $m_j$ & indicators for the two directions (\cref{sec:computation})\\
+$V_t$, $D_x$, $W_i$ & block probability, transition weight, partial sum (\cref{sec:computation})\\
+$U$, $d$, $n_a$, $n_b$ & scales and arc numerators (\cref{sec:computation})\\
+$a_i$, $b_i$, $\Delta_i$ & row parameters and product margin (\cref{sec:interval})\\
+$X$, $Y$ & initial outward run lengths (\cref{sec:proof})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{AG} M.~Aizenman and G.~Grimmett, \emph{Strict monotonicity for critical points in percolation and ferromagnetic models}, J. Stat. Phys. \textbf{63} (1991), 817--835, \href{https://doi.org/10.1007/BF01029985}{doi:10.1007/BF01029985}.
+\bibitem{BR} V.~Belitsky and T.~L.~Ritchie, \emph{Improved lower bounds for the critical probability of oriented bond percolation in two dimensions}, \href{https://doi.org/10.1007/s10955-005-8022-x}{J. Stat. Phys. \textbf{122} (2006), 279--302}, \href{https://arxiv.org/abs/math/0412348}{arXiv:math/0412348}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{Co} O.~Couronn\'e, \emph{An update on lower bounds for the critical values of oriented percolation models}, \href{https://doi.org/10.1007/s10955-025-03466-1}{J. Stat. Phys. \textbf{192} (2025), Art.~84}, \href{https://arxiv.org/abs/2308.11259}{arXiv:2308.11259}.
+\bibitem{Du} R.~Durrett, \emph{Oriented percolation in two dimensions}, \href{https://doi.org/10.1214/aop/1176993140}{Ann. Probab. \textbf{12} (1984), 999--1040}.
+\bibitem{G01} G.~R.~Grimmett, \emph{Infinite paths in randomly oriented lattices}, Random Structures Algorithms \textbf{18} (2001), 257--266, \href{https://doi.org/10.1002/rsa.1007}{doi:10.1002/rsa.1007}.
+\bibitem{GSel} G.~R.~Grimmett, \emph{Selected problems in probability theory}, preprint (2022), \href{https://arxiv.org/abs/2205.07318}{arXiv:2205.07318}.
+\bibitem{Ko} N.~Konno, \emph{Lecture Notes on Interacting Particle Systems}, Rokko Lectures in Mathematics \textbf{3}, Kobe University, 1997, Chapter~7, \url{https://www.math.kobe-u.ac.jp/publications/rlm03.pdf}.
+\bibitem{Li} T.~M.~Liggett, \emph{Survival of discrete time growth models, with applications to oriented percolation}, Ann. Appl. Probab. \textbf{5} (1995), 613--636, \href{https://doi.org/10.1214/aoap/1177004698}{doi:10.1214/aoap/1177004698}.
+\bibitem{PF} C.~E.~M.~Pearce and F.~K.~Fletcher, \emph{Oriented site percolation, phase transitions and probability bounds}, J. Inequal. Pure Appl. Math. \textbf{6} (2005), no.~5, Art.~135, \url{https://emis.dsd.sztaki.hu/journals/JIPAM/images/252_05_JIPAM/252_05.pdf}.
+\bibitem{Ra} B.~R\'ath and D.~Valesin, \emph{On the threshold of spread-out contact process percolation}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{58} (2022), 1808--1848, \href{https://arxiv.org/abs/1912.09825}{arXiv:1912.09825}.
+\bibitem{Zh} D.~Zhelezov, \emph{On a property of random-oriented percolation in a quadrant}, preprint (2012), \href{https://arxiv.org/abs/1205.5873}{arXiv:1205.5873}.
+\end{thebibliography}
+
+\end{document}

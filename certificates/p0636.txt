@@ -1,0 +1,3 @@
+lattice 20840 11862 N=26 T=120 w=12 s=10 K=2 G=0 K2=99 members=4082
+alpha1L 733158140 alpha1R 752512664 alpha2 940447977  (units 2^-30)
+alpha1L 0.6828067 alpha1R 0.7008320 alpha2 0.8758604 seconds 1080.0
